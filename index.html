@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xdclub | Premium Cyber Game Shop</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght=400;700;900&family=Poppins:wght=300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #020617; 
+            --bg-card: #0b1528; 
+            --primary: #00f0ff; 
+            --primary-glow: rgba(0, 240, 255, 0.5);
+            --accent: #f59e0b; 
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass: rgba(11, 21, 40, 0.85);
+            --border-glass: rgba(0, 240, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding-top: 110px;
+        }
+
+        /* HARD FORCED DESKTOP CUSTOM CURSOR BASE STYLES */
+        @media (min-width: 1025px) {
+            html, body, a, button, input, textarea, select, .game-row, .social-channel-btn, .feature-card, .news-card, .step-card, .review-card, .faq-header, i {
+                cursor: none !important; 
+            }
+            
+            .custom-cursor-dot {
+                width: 8px;
+                height: 8px;
+                background: #ffffff;
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 10000;
+                box-shadow: 0 0 10px #ffffff;
+                display: block !important;
+            }
+            
+            .custom-cursor-ring {
+                width: 36px;
+                height: 36px;
+                border: 2px solid var(--primary);
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                box-shadow: 0 0 10px var(--primary-glow);
+                display: block !important;
+                will-change: transform, left, top;
+                transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+            }
+            
+            body.cursor-hover .custom-cursor-ring {
+                width: 50px;
+                height: 50px;
+                background: rgba(0, 240, 255, 0.15);
+                border-color: #ffffff;
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .custom-cursor-dot, .custom-cursor-ring { display: none !important; }
+        }
+
+        h1, h2, h3, h4, .logo, .ticker-text, .stat-number, .step-num {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .announcement-bar {
+            background: linear-gradient(90deg, #0284c7, #00f0ff);
+            color: #020617;
+            padding: 6px 0;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1100;
+            text-transform: uppercase;
+            box-shadow: 0 2px 15px var(--primary-glow);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #00f0ff, #0284c7);
+            color: #020617;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 12px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px var(--primary-glow);
+            color: #020617;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #020617;
+        }
+
+        nav {
+            position: fixed;
+            top: 28px;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon-btn {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px;
+            border-radius: 6px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .cart-icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: #020617;
+            font-size: 0.65rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 1));
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .trust-badge-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+            background: rgba(11, 21, 40, 0.5);
+            border-top: 1px solid var(--border-glass);
+            border-bottom: 1px solid var(--border-glass);
+            text-align: center;
+        }
+        .stat-number { font-size: 2.2rem; font-weight: 900; color: #ffffff; }
+        .stat-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-top: 5px; }
+
+        .live-feed-bar {
+            background: rgba(0, 240, 255, 0.03);
+            border-bottom: 1px dashed var(--border-glass);
+            padding: 10px 5%;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            color: #22d3ee;
+        }
+        .feed-container {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        .feed-item { display: inline-flex; align-items: center; gap: 8px; margin-right: 50px; font-weight: 600; }
+        .feed-item span { color: var(--accent); }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* Clean List View Section */
+        .shop-section { padding: 60px 10% 60px; }
+        .section-title { text-align: center; font-size: 2.4rem; margin-bottom: 50px; text-transform: uppercase; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 100px; height: 4px; background: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+
+        .games-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(11, 21, 40, 0.4);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .game-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            align-items: center;
+            padding: 18px 25px;
+            background: var(--bg-card);
+            border-left: 4px solid transparent;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .game-row:hover {
+            border-left-color: var(--primary);
+            background: rgba(0, 240, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .game-price {
+            font-size: 1.3rem;
+            color: #ffffff;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .game-price span {
+            color: var(--primary);
+            margin-right: 2px;
+        }
+
+        .game-row .btn {
+            justify-self: end;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .game-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 20px;
+                text-align: center;
+            }
+            .game-row .btn {
+                justify-self: center;
+                width: 100%;
+            }
+        }
+
+        .process-section { padding: 60px 5%; background: rgba(11,21,40,0.3); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass); }
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 40px; }
+        .step-card { background: var(--bg-card); border: 1px solid var(--border-glass); padding: 30px 20px; border-radius: 8px; position: relative; text-align: center; }
+        .step-num { font-size: 3rem; font-weight: 900; color: rgba(0, 240, 255, 0.1); position: absolute; top: 10px; right: 20px; }
+        .step-card i { font-size: 2rem; color: var(--primary); margin-bottom: 15px; }
+        .step-card h4 { text-transform: uppercase; font-size: 1.1rem; margin-bottom: 10px; }
+        .step-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+        .features-section { padding: 60px 5% 60px; text-align: center; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .feature-card { background: var(--bg-card); border: 1px solid var(--border-glass); padding: 35px 25px; border-radius: 8px; transition: all 0.3s; }
+        .feature-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,240,255,0.1); }
+        .feature-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; text-shadow: 0 0 15px var(--primary-glow); }
+        .feature-card h3 { font-size: 1.2rem; text-transform: uppercase; margin-bottom: 12px; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+        .reviews-section { padding: 60px 5%; background: rgba(2,6,23,0.7); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .review-card { background: var(--bg-card); border: 1px solid var(--border-glass); padding: 30px; border-radius: 8px; position: relative; }
+        .review-stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 12px; }
+        .review-card p { font-size: 0.9rem; color: var(--text-main); font-style: italic; line-height: 1.6; margin-bottom: 15px; }
+        .review-user { font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; font-family: 'Orbitron'; }
+
+        .faq-section { padding: 60px 5% 100px; max-width: 900px; margin: 0 auto; }
+        .faq-container { margin-top: 40px; display: flex; flex-direction: column; gap: 15px; }
+        .faq-item { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 6px; overflow: hidden; }
+        .faq-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; text-transform: uppercase; font-size: 0.9rem; font-family: 'Orbitron'; transition: all 0.3s; }
+        .faq-header:hover { background: rgba(0, 240, 255, 0.02); color: var(--primary); }
+        .faq-content { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; background: rgba(2,6,23,0.3); }
+        .faq-item.active .faq-content { padding: 20px; max-height: 200px; border-top: 1px solid rgba(0, 240, 255, 0.05); }
+
+        .cart-sidebar { position: fixed; top: 0; right: -420px; width: 100%; max-width: 420px; height: 100%; background: var(--bg-card); border-left: 1px solid var(--border-glass); z-index: 1500; transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); display: flex; flex-direction: column; padding: 35px; box-shadow: -10px 0 30px rgba(0,0,0,0.5); }
+        .cart-sidebar.active { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--border-glass); padding-bottom: 15px; }
+        .close-cart { font-size: 1.5rem; color: var(--text-muted); }
+        .cart-items { flex: 1; overflow-y: auto; }
+        
+        .cart-item { display: flex; gap: 15px; background: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); padding: 12px; border-radius: 6px; margin-bottom: 15px; align-items: center; }
+        .cart-item-details { flex: 1; }
+        .remove-item { background: transparent; border: none; color: var(--text-muted); padding: 5px; font-size: 1rem; }
+
+        .cart-footer { border-top: 1px solid var(--border-glass); padding-top: 20px; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 1.4rem; font-weight: 700; margin-bottom: 25px; font-family: 'Orbitron', sans-serif; }
+        .cart-total span { color: var(--primary); }
+
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.96); backdrop-filter: blur(12px); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-content { background: var(--bg-card); border: 2px solid var(--primary); box-shadow: 0 0 30px var(--primary-glow); width: 95%; max-width: 460px; padding: 30px; border-radius: 12px; text-align: center; position: relative; }
+
+        .qr-wrapper { background: white; padding: 12px; border-radius: 8px; display: inline-block; margin: 15px 0; }
+        .qr-wrapper img { width: 200px; height: 200px; display: block; object-fit: contain; }
+
+        .total-pay-badge { font-size: 1.8rem; font-weight: 900; color: var(--accent); margin: 10px 0; font-family: 'Orbitron'; }
+        .alert-box { background: rgba(0, 240, 255, 0.05); border: 1px dashed var(--primary); border-radius: 6px; padding: 12px; font-size: 0.8rem; color: #a5f3fc; margin-bottom: 15px; text-align: left; line-height: 1.4; }
+
+        .social-link-wrapper { display: flex; justify-content: center; gap: 15px; margin-top: 25px; }
+        .social-channel-btn { padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+        .wa-btn { background: #25d366; color: white; }
+        .insta-btn { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; }
+        .social-channel-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,255,255,0.1); }
+
+        .trust-footer-banner { margin-top: 20px; font-size: 0.8rem; text-transform: uppercase; font-family: 'Orbitron', sans-serif; letter-spacing: 2px; color: var(--accent); display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        footer { text-align: center; padding: 50px 20px; border-top: 1px solid var(--border-glass); font-size: 0.85rem; color: var(--text-muted); background: rgba(0,0,0,0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor-dot" id="cursorDot"></div>
+    <div class="custom-cursor-ring" id="cursorRing"></div>
+
+    <div class="announcement-bar">
+        🕹️ Welcome to xdclub Premium Vault | Instant Setup Link Delivery via WhatsApp ⚡
+    </div>
+
+    <nav>
+        <a href="#" class="logo">xd<span>club</span></a>
+        <div class="nav-actions">
+            <button class="cart-icon-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mainPremiumStoreDashboard">
+        <header class="hero">
+            <div class="hero-content">
+                <div class="trust-badge-hero"><i class="fas fa-award"></i> Trusted Since 2017</div>
+                <h1 style="margin-top: 10px;">xd<span>club</span> Store</h1>
+                <p>Premium PC Games & Accounts at Unbeatable Prices</p>
+            </div>
+        </header>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">15K+</div>
+                <div class="stat-label">Happy Gamers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Games Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2017</div>
+                <div class="stat-label">Established Year</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Instant Delivery</div>
+            </div>
+        </section>
+
+        <div class="live-feed-bar">
+            <div class="feed-container">
+                <div class="feed-item"><i class="fas fa-circle" style="color:#22c55e; font-size:0.5rem;"></i> User <span>Aman_sharma</span> unlocked Game Vault <span>- 2 mins ago</span></div>
+                <div class="feed-item"><i class="fas fa-circle" style="color:#22c55e; font-size:0.5rem;"></i> User <span>Rohan_vibe</span> purchased Forza Horizon 5 <span>- 5 mins ago</span></div>
+                <div class="feed-item"><i class="fas fa-circle" style="color:#22c55e; font-size:0.5rem;"></i> User <span>Karan_99</span> browsed the store <span>- Just Now</span></div>
+                <div class="feed-item"><i class="fas fa-circle" style="color:#22c55e; font-size:0.5rem;"></i> User <span>xd_hacker</span> unlocked Far Cry 6 <span>- 12 mins ago</span></div>
+            </div>
+        </div>
+
+        <section class="process-section">
+            <h2 class="section-title">How It Works</h2>
+            <div class="process-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <i class="fas fa-cart-plus"></i>
+                    <h4>Select Games</h4>
+                    <p>Browse our clean catalog and add your favourite games to the cart.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <i class="fas fa-bolt"></i>
+                    <h4>Pay via Mobile UPI</h4>
+                    <p>Scan QR code or click the direct action button to open any UPI app instantly.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <i class="fab fa-whatsapp"></i>
+                    <h4>Instant Setup Link</h4>
+                    <p>Send payment confirmation to our WhatsApp and get your download link instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean Text List Layout Section -->
+        <main class="shop-section" id="shop">
+            <h2 class="section-title">Club Deals</h2>
+            <div class="games-list-container" id="gamesGrid"></div>
+        </main>
+
+        <section class="features-section">
+            <h2 class="section-title">Why Choose xdclub?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bolt feature-icon"></i>
+                    <h3>Instant Delivery</h3>
+                    <p>Get your direct download access strings and activation keys instantly via WhatsApp right after payment verification.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-cat feature-icon"></i>
+                    <h3>100% Safe & Anti-Ban</h3>
+                    <p>All game packages and shared vaults are completely legal, secure, and monitored to provide lifelong ban protection.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset feature-icon"></i>
+                    <h3>Lifetime Support</h3>
+                    <p>Stuck somewhere during game installation? Our dedicated elite game administrators are active 24/7 to solve your errors.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews-section">
+            <h2 class="section-title">Gamer Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Bhai ekdum instant download link mila WhatsApp par! Perfect chal raha h setup guidance k sath. Best prices ever."</p>
+                    <div class="review-user">- @shubham_playz</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Trusted since 2017 is not just a badge, I am buying from xdclub for 4 years now. Forza Horizon 5 maps are working exceptionally smooth."</p>
+                    <div class="review-user">- @rahul_gaming</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Universal deep link checkout feature is mindblowing. Simple click to pay open phones upi app smoothly. 10/10 administration support."</p>
+                    <div class="review-user">- @unreal_op</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">How will I receive the game setup? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-content">Right after completing payment via our secure UPI link engine, send the auto-generated transaction text or screenshot to our WhatsApp endpoint. Our admin matrix logs will dispatch direct setups instantly.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">Are these games permanent and safe? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-content">Yes, absolutely! xdclub has been leading premium operations since 2017. All shared vault profiles and downloads feature dynamic persistent life-long verification keys and full anti-ban structures.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">What if I encounter installation errors? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-content">No worries! We offer lifelong premium technical helpline channels. Reach out directly via our WhatsApp Support buttons, and an elite developer administrator will resolve setup issues promptly.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <i class="fas fa-times close-cart" style="cursor:pointer;" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotalValue">₹0</span></div>
+            <button class="btn" style="width:100%" onclick="checkoutCartAndOpenScanner()">
+                <i class="fas fa-qrcode"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <i class="fas fa-times" style="position:absolute; top:15px; right:20px; cursor:pointer; color:var(--text-muted);" onclick="closePaymentModal()"></i>
+            
+            <h3>Secure UPI Checkout</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:5px;">Scan QR code or click direct deep-link button below:</p>
+            
+            <div class="total-pay-badge" id="modalPriceTag">₹0</div>
+
+            <div class="qr-wrapper">
+                <img id="dynamicQR" src="" alt="Scan to Process Payment Matrix">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <span style="font-size:0.85rem; background:rgba(255,255,255,0.05); padding:6px 12px; border-radius:4px; border:1px dashed var(--border-glass);">
+                    <strong>UPI ID:</strong> lakshitlaxiy@fam
+                </span>
+            </div>
+
+            <a id="directUpiDeepLinkBtn" href="#" class="btn btn-outline" style="width:100%; margin-bottom:15px; font-size:0.85rem; gap: 10px;">
+                <i class="fas fa-bolt"></i> Pay via Any UPI App (Direct Link)
+            </a>
+
+            <div class="alert-box">
+                <i class="fas fa-info-circle"></i> <strong>Note:</strong> Mobile users can tap the button above to launch GPay/PhonePe/Paytm directly. After paying the exact total, tap the verification button below.
+            </div>
+
+            <button class="btn" style="background:#22c55e; width:100%; color:#020617;" onclick="sendPaymentVerificationToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> I Paid - Verify on WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="trust-footer-banner">
+            <i class="fas fa-check-circle"></i> Officially Trusted Gaming Merchant Since 2017
+        </div>
+        <p style="margin-top: 15px;">&copy; 2026 xdclub Store. All Rights Reserved. Follow us on Instagram: <strong>@xdclub_</strong></p>
+        
+        <div class="social-link-wrapper">
+            <a href="https://api.whatsapp.com/send?phone=916378479200&text=Hello%20xdclub!" target="_blank" class="social-channel-btn wa-btn">
+                <i class="fab fa-whatsapp"></i> WhatsApp Support
+            </a>
+            <a href="https://www.instagram.com/xdclub_/" target="_blank" class="social-channel-btn insta-btn">
+                <i class="fab fa-instagram"></i> Instagram @xdclub_
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const WHATSAPP_PHONE = "6378479200";
+        const UPI_ID = "lakshitlaxiy@fam";
+
+        // Original Catalog Games List (Clean Text Data)
+        const gamesCatalog = [
+            { id: 1, title: "FORZA HORIZON 5", price: 150 },
+            { id: 2, title: "FAR CRY 6", price: 200 },
+            { id: 3, title: "TOMB RAIDER", price: 100 },
+            { id: 4, title: "SHADOW OF THE TOMB RAIDER", price: 150 },
+            { id: 5, title: "HOGWARTS LEGACY", price: 150 },
+            { id: 6, title: "GHOST OF TSUSHIMA", price: 150 }
+        ];
+
+        let cart = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCatalog();
+            updateCartUI();
+            initCursorEngine();
+        });
+
+        function toggleFaq(headerElement) {
+            const faqItem = headerElement.parentElement;
+            const icon = headerElement.querySelector('i');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if(item !== faqItem) {
+                    item.classList.remove('active');
+                    item.querySelector('i').className = "fas fa-chevron-down";
+                }
+            });
+
+            faqItem.classList.toggle('active');
+            if(faqItem.classList.contains('active')) {
+                icon.className = "fas fa-chevron-up";
+            } else {
+                icon.className = "fas fa-chevron-down";
+            }
+        }
+
+        function initCursorEngine() {
+            const dot = document.getElementById("cursorDot");
+            const ring = document.getElementById("cursorRing");
+            if(!dot || !ring) return;
+
+            let ringX = 0, ringY = 0;
+            let mouseX = 0, mouseY = 0;
+
+            document.addEventListener("mousemove", (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                dot.style.left = mouseX + "px";
+                dot.style.top = mouseY + "px";
+            });
+
+            function renderCursorLoop() {
+                ringX += (mouseX - ringX) * 0.15;
+                ringY += (mouseY - ringY) * 0.15;
+                
+                ring.style.left = ringX + "px";
+                ring.style.top = ringY + "px";
+                
+                requestAnimationFrame(renderCursorLoop);
+            }
+            requestAnimationFrame(renderCursorLoop);
+
+            const interactiveSelectors = "a, button, input, textarea, select, .game-row, .social-channel-btn, .feature-card, .step-card, .review-card, .faq-header, i";
+            
+            document.addEventListener("mouseover", (e) => {
+                if (e.target.closest(interactiveSelectors)) {
+                    document.body.classList.add("cursor-hover");
+                }
+            });
+
+            document.addEventListener("mouseout", (e) => {
+                if (!e.relatedTarget || !e.relatedTarget.closest(interactiveSelectors)) {
+                    document.body.classList.remove("cursor-hover");
+                }
+            });
+        }
+
+        // Render Clean Text-Based Grid Rows
+        function renderCatalog() {
+            const grid = document.getElementById("gamesGrid");
+            if(!grid) return;
+            grid.innerHTML = gamesCatalog.map(game => `
+                <div class="game-row">
+                    <div class="game-title">${game.title}</div>
+                    <div class="game-price"><span>₹</span>${game.price}</div>
+                    <button class="btn" onclick="addToCart(${game.id})"><i class="fas fa-shopping-bag"></i> Add To Cart</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() { document.getElementById("cartSidebar").classList.toggle("active"); }
+
+        function addToCart(id) {
+            const game = gamesCatalog.find(g => g.id === id);
+            if(game) { cart.push(game); updateCartUI(); toggleCart(); }
+        }
+
+        function removeCartItem(index) { cart.splice(index, 1); updateCartUI(); }
+
+        function updateCartUI() {
+            document.getElementById("cartCount").innerText = cart.length;
+            const container = document.getElementById("cartItemsContainer");
+            const totalDisplay = document.getElementById("cartTotalValue");
+            if(cart.length === 0) {
+                container.innerHTML = `<p style="text-align:center; padding:40px 0; color:var(--text-muted); font-size:0.85rem;">Your cart is empty!</p>`;
+                totalDisplay.innerText = "₹0";
+                return;
+            }
+            let total = 0;
+            container.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <div style="font-size:0.85rem; font-weight:700;">${item.title}</div>
+                            <div style="color:var(--primary); font-weight:700; font-family:'Orbitron'">₹${item.price}</div>
+                        </div>
+                        <button class="remove-item" onclick="removeCartItem(${index})"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `;
+            }).join('');
+            totalDisplay.innerText = `₹${total}`;
+        }
+
+        function checkoutCartAndOpenScanner() {
+            if(cart.length === 0) { alert("Pehle cart mein game add karo bhai!"); return; }
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            
+            document.getElementById("modalPriceTag").innerText = `₹${total}`;
+            
+            let upiString = `upi://pay?pa=${UPI_ID}&pn=xdclub&am=${total}&cu=INR&tn=xdclub%20Game%20Vault%20Order`;
+            
+            document.getElementById("dynamicQR").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+            document.getElementById("directUpiDeepLinkBtn").href = upiString;
+
+            document.getElementById("cartSidebar").classList.remove("active");
+            document.getElementById("paymentModal").classList.add("active");
+        }
+
+        function closePaymentModal() { document.getElementById("paymentModal").classList.remove("active"); }
+
+        function sendPaymentVerificationToWhatsApp() {
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let randomToken = "XD" + Math.floor(10000 + Math.random() * 90000); 
+            
+            let message = `Hey xdclub! 🕹*\n\n`;
+            message += `Maine payment kar di hai. Please details verify karke download access grant karein:\n\n`;
+            message += `*--- GAMES IN CART ---*\n`;
+            cart.forEach((game, idx) => {
+                message += `${idx + 1}. ${game.title} (₹${game.price})\n`;
+            });
+            message += `\n*Paid Amount:* ₹${total}\n`;
+            message += `*Verification Token:* ${randomToken}\n\n`;
+            message += `⚠️ Maine transaction ka screenshot attach kar diya hai, jaldi check karo bhai!`;
+
+            let targetWhatsAppUrl = `https://api.whatsapp.com/send?phone=91${WHATSAPP_PHONE}&text=${encodeURIComponent(message)}`;
+            window.open(targetWhatsAppUrl, '_blank');
+
+            closePaymentModal();
+            cart = [];
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>
