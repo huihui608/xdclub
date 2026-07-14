@@ -49,7 +49,9 @@
             padding-top: 110px;
             position: relative;
             transition: background-color 0.3s, color 0.3s;
-        }
+        
+            background: transparent;
+            isolation: isolate;}
 
         /* Animated Background Video */
         .bg-video-wrap {
@@ -300,7 +302,32 @@
         .footer-social-row { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
         .footer-btn-wa { background: #5865F2; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; }
         .footer-btn-insta { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; }
-    </style>
+    
+        /* Full Website Animated Background */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: linear-gradient(rgba(3, 7, 18, 0.72), rgba(3, 7, 18, 0.82)), url('https://framerusercontent.com/images/BN1fRoVGToISOw0cUVcpOQTxx4.gif?width=960&height=540&kb=8502');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            pointer-events: none;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at top, rgba(168, 85, 247, 0.18), transparent 42%), rgba(2, 6, 23, 0.35);
+            z-index: -1;
+            pointer-events: none;
+        }
+</style>
 </head>
 <body>
 
@@ -348,16 +375,10 @@
         <p style="color:var(--text-muted); text-transform:uppercase; font-size:0.9rem; letter-spacing:2px; font-weight:600;" id="txtHeroSubtitle">Premium PC Games & Accounts at Unbeatable Prices</p>
     </header>
 
-    <!-- Collab Announcement Section -->
+    <!-- GIF Section -->
     <section class="section-container" style="padding-top:0; padding-bottom:20px;">
         <div class="collab-box">
-            <video class="collab-video" autoplay loop muted playsinline id="collabVideo"></video>
-            <h2 class="collab-title">🔥 XDCLUB X OrionSHOP — Big Collab Alert!</h2>
-            <p class="collab-msg">XDCLUB ne haath milaya hai OrionSHOP ke saath! Ab dono community mil kar apko denge aur behtar deals, faster delivery aur exclusive perks — dono jagah se poora fayda uthao. Neeche diye gaye buttons se dono Discord servers join karo aur collab ka hissa bano!</p>
-            <div class="collab-btns">
-                <a href="https://discord.gg/ada3D7dDkM" target="_blank" class="btn"><i class="fab fa-discord"></i> XDCLUB Discord</a>
-                <a href="https://discord.gg/tn5X3avrYt" target="_blank" class="btn btn-outline"><i class="fab fa-discord"></i> Orion Discord</a>
-            </div>
+            <img class="collab-video" src="https://framerusercontent.com/images/BN1fRoVGToISOw0cUVcpOQTxx4.gif?width=960&height=540&kb=8502" alt="Featured animation" style="margin-bottom:0;" />
         </div>
     </section>
 
@@ -456,15 +477,15 @@
         <div class="faq-wrapper">
             <div class="faq-item" onclick="toggleFaqItemNode(this)">
                 <div class="faq-header"><span>HOW WILL I RECEIVE THE GAME SETUP?</span> <i class="fas fa-chevron-down"></i></div>
-                <div class="faq-content">Aapko instant download links aur complete easy setup step instruction directly WhatsApp matrix message ke throug dispatch kiye jaenge immediate transaction validation ke baad.</div>
+                <div class="faq-content">You'll receive instant download links along with complete, easy setup instructions directly via WhatsApp right after your payment is verified.</div>
             </div>
             <div class="faq-item" onclick="toggleFaqItemNode(this)">
                 <div class="faq-header"><span>ARE THESE GAMES PERMANENT AND SAFE?</span> <i class="fas fa-chevron-down"></i></div>
-                <div class="faq-content">Haan bhai! Saare assets malware files checks cross verified hote hain aur shared digital cloud storage setup keys permanently life time access ke sath work karte hain.</div>
+                <div class="faq-content">Yes! Every asset is checked and cross-verified for malware, and your shared cloud storage access keys work with permanent, lifetime access.</div>
             </div>
             <div class="faq-item" onclick="toggleFaqItemNode(this)">
                 <div class="faq-header"><span>WHAT IF I ENCOUNTER INSTALLATION ERRORS?</span> <i class="fas fa-chevron-down"></i></div>
-                <div class="faq-content">Don't worry! Hmari setup support team 24/7 online rhti hai. Aap direct right corner side tools links se support generate kar sakte hain step solution assistance ke liye.</div>
+                <div class="faq-content">Don't worry! Our support team is online 24/7. You can reach out directly through the support links in the corner for step-by-step assistance.</div>
             </div>
         </div>
     </section>
@@ -506,8 +527,12 @@
             <h3 style="font-family:'Orbitron'; margin-bottom:10px;">Secure UPI Checkout</h3>
             <div class="total-pay-badge" id="modalPriceTag">₹0</div>
             <div class="qr-wrapper"><img id="dynamicQR" src="" alt="UPI Scan Node QR"></div>
+            <p style="text-align:center; color:var(--danger); font-weight:800; font-size:0.8rem; margin:-4px 0 12px; text-transform:uppercase;"><i class="fas fa-triangle-exclamation"></i> Don't message without paying</p>
             <a id="directUpiDeepLinkBtn" href="#" class="btn btn-outline" style="width:100%; margin-bottom:12px; font-size:0.8rem;"><i class="fas fa-bolt"></i> Pay via Any UPI App</a>
-            <button class="btn" style="background:#22c55e; width:100%; color:#020617;" onclick="sendPaymentVerificationToWhatsApp()"><i class="fab fa-whatsapp"></i> I Paid - Verify on WhatsApp</button>
+            <div style="display:flex; gap:10px;">
+                <a href="https://discord.gg/RGp7YFRQwd" target="_blank" class="btn" style="flex:1; background:#5865F2; font-size:0.75rem; padding:12px 8px;"><i class="fab fa-discord"></i> Verify on Discord</a>
+                <a href="https://instagram.com/xdclub_" target="_blank" class="btn" style="flex:1; background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); font-size:0.75rem; padding:12px 8px;"><i class="fab fa-instagram"></i> Verify on Instagram</a>
+            </div>
         </div>
     </div>
 
