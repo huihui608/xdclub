@@ -327,6 +327,339 @@
             z-index: -1;
             pointer-events: none;
         }
+
+        /* Minecraft Product Section */
+        .minecraft-product-section {
+            max-width: 1080px;
+            margin: 30px auto 45px;
+            padding: 0 20px;
+        }
+        .minecraft-product-card {
+            display: grid;
+            grid-template-columns: minmax(280px, 0.95fr) minmax(320px, 1.05fr);
+            gap: 34px;
+            align-items: center;
+            padding: 34px;
+            border-radius: 28px;
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            background:
+                radial-gradient(circle at 18% 16%, rgba(34, 197, 94, 0.24) 0%, rgba(34, 197, 94, 0) 32%),
+                linear-gradient(135deg, rgba(8, 19, 24, 0.96) 0%, rgba(6, 11, 23, 0.96) 100%);
+            box-shadow: 0 28px 80px rgba(34, 197, 94, 0.14);
+            overflow: hidden;
+        }
+        .minecraft-image-panel {
+            min-height: 520px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(15, 23, 42, 0.58) 100%);
+            box-shadow: inset 0 0 80px rgba(34, 197, 94, 0.08);
+        }
+        .minecraft-product-image {
+            width: min(330px, 100%);
+            height: 480px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 18px;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            box-shadow: 0 0 44px rgba(34, 197, 94, 0.22);
+            display: block;
+        }
+        .minecraft-product-content {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            align-items: flex-start;
+        }
+        .minecraft-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .minecraft-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .minecraft-badge.stock {
+            color: #86efac;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.4);
+        }
+        .minecraft-badge.price {
+            color: #fde68a;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.42);
+        }
+        .minecraft-product-title {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.4rem, 5vw, 3.45rem);
+            line-height: 1.03;
+            letter-spacing: -0.03em;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+        .minecraft-product-desc {
+            margin: 0;
+            max-width: 560px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 21px;
+            line-height: 1.45;
+            font-weight: 500;
+            color: rgba(226, 232, 240, 0.78);
+        }
+        .minecraft-detail-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .minecraft-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.045);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+        .minecraft-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .minecraft-buy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 14px;
+            border: 0;
+            cursor: pointer;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            box-shadow: 0 14px 32px rgba(34, 197, 94, 0.28);
+            color: #03120a;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .minecraft-buy-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 18px 38px rgba(34, 197, 94, 0.36);
+        }
+        .minecraft-note {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: rgba(226, 232, 240, 0.58);
+        }
+        @media (max-width: 820px) {
+            .minecraft-product-card {
+                grid-template-columns: 1fr;
+                padding: 22px;
+            }
+            .minecraft-image-panel {
+                min-height: auto;
+            }
+            .minecraft-product-image {
+                height: 420px;
+            }
+            .minecraft-product-title {
+                font-size: 2.35rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .minecraft-product-section {
+                padding: 0 14px;
+            }
+            .minecraft-product-card {
+                padding: 16px;
+                border-radius: 22px;
+            }
+            .minecraft-product-image {
+                height: 360px;
+            }
+            .minecraft-product-desc {
+                font-size: 18px;
+            }
+            .minecraft-actions,
+            .minecraft-buy-btn {
+                width: 100%;
+            }
+        }
+
+        /* Featured Account Deals */
+        .featured-account-deals {
+            max-width: 1120px;
+            margin: 30px auto 45px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(300px, 1fr));
+            gap: 22px;
+        }
+        .account-card {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 24px;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        .account-card.minecraft {
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            background: radial-gradient(circle at 18% 16%, rgba(34, 197, 94, 0.24) 0%, rgba(34, 197, 94, 0) 32%), linear-gradient(135deg, rgba(8, 19, 24, 0.96) 0%, rgba(6, 11, 23, 0.96) 100%);
+            box-shadow: 0 28px 80px rgba(34, 197, 94, 0.14);
+        }
+        .account-card.netflix {
+            border: 1px solid rgba(248, 113, 113, 0.30);
+            background: radial-gradient(circle at 16% 12%, rgba(239, 68, 68, 0.30) 0%, rgba(239, 68, 68, 0) 34%), linear-gradient(135deg, rgba(20, 9, 13, 0.97) 0%, rgba(6, 11, 23, 0.96) 100%);
+            box-shadow: 0 28px 80px rgba(239, 68, 68, 0.14);
+        }
+        .account-image-panel {
+            min-height: 420px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.58));
+        }
+        .account-card.netflix .account-image-panel { background: linear-gradient(180deg, rgba(239, 68, 68, 0.16), rgba(15, 23, 42, 0.58)); }
+        .account-image-panel img {
+            max-width: 100%;
+            display: block;
+            border-radius: 18px;
+            object-position: center;
+        }
+        .minecraft-account-img {
+            width: 300px;
+            height: 420px;
+            object-fit: cover;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            box-shadow: 0 0 44px rgba(34, 197, 94, 0.22);
+        }
+        .netflix-account-img {
+            width: 360px;
+            height: 360px;
+            object-fit: cover;
+            border: 1px solid rgba(248, 113, 113, 0.36);
+            box-shadow: 0 0 44px rgba(239, 68, 68, 0.20);
+        }
+        .account-content { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+        .account-badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .account-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .account-badge.green { color: #86efac; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(74, 222, 128, 0.4); }
+        .account-badge.red { color: #fecaca; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(248, 113, 113, 0.42); }
+        .account-badge.gold { color: #fde68a; background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.42); }
+        .account-title {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.35rem);
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+        .account-desc {
+            margin: 0;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            line-height: 1.45;
+            font-weight: 500;
+            color: rgba(226, 232, 240, 0.78);
+        }
+        .account-detail-list { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+        .account-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.045);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+        .account-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .account-buy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 14px;
+            border: 0;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .account-buy-btn.green { background: linear-gradient(135deg, #22c55e, #16a34a); color: #03120a; box-shadow: 0 14px 32px rgba(34, 197, 94, 0.28); }
+        .account-buy-btn.red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff7ed; box-shadow: 0 14px 32px rgba(239, 68, 68, 0.28); }
+        .account-buy-btn:hover { transform: translateY(-2px) scale(1.03); }
+        .account-note { font-family: 'Rajdhani', sans-serif; font-size: 16px; line-height: 1.2; font-weight: 600; color: rgba(226, 232, 240, 0.58); }
+        @media (max-width: 900px) { .featured-account-deals { grid-template-columns: 1fr; } }
+        @media (max-width: 480px) {
+            .featured-account-deals { padding: 0 14px; }
+            .account-card { padding: 16px; border-radius: 22px; }
+            .account-image-panel { min-height: auto; }
+            .minecraft-account-img { height: 360px; }
+            .netflix-account-img { height: auto; }
+            .account-actions, .account-buy-btn { width: 100%; }
+        }
 </style>
 </head>
 <body>
@@ -381,8 +714,54 @@
             <img class="collab-video" src="https://framerusercontent.com/images/BN1fRoVGToISOw0cUVcpOQTxx4.gif?width=960&height=540&kb=8502" alt="Featured animation" style="margin-bottom:0;" />
         </div>
     </section>
+    
+    <!-- Featured Account Deals -->
+    <section class="featured-account-deals" id="featured-accounts">
+        <div class="account-card minecraft">
+            <div class="account-image-panel">
+                <img class="minecraft-account-img" src="https://framerusercontent.com/images/bVuj3VOUOte5lBaWhzXEeX7xxHE.png?width=253&height=737&kb=11" alt="Full access Minecraft account preview">
+            </div>
+            <div class="account-content">
+                <div class="account-badges">
+                    <div class="account-badge green">✓ Only one in stock</div>
+                    <div class="account-badge gold">Price ₹1600</div>
+                </div>
+                <h2 class="account-title">Full Access Minecraft Acc</h2>
+                <p class="account-desc">Premium Minecraft account with full access. Email and password are changeable after purchase.</p>
+                <div class="account-detail-list">
+                    <div class="account-detail-item">✓ Full access Minecraft account</div>
+                    <div class="account-detail-item">↳ Email &amp; pass changeable</div>
+                </div>
+                <div class="account-actions">
+                    <a class="account-buy-btn green" href="javascript:void(0)" onclick="buyDirectAccount(1600, 'Minecraft Full Access Account')">🛒 Buy Now</a>
+                    <span class="account-note">Fast deal • limited stock</span>
+                </div>
+            </div>
+        </div>
+        <div class="account-card netflix">
+            <div class="account-image-panel">
+                <img class="netflix-account-img" src="https://framerusercontent.com/images/MyaQ6gjJBFZTLELbZwApa7qN4Kw.png?width=1024&height=1024&kb=612" alt="Netflix 4K full access account preview">
+            </div>
+            <div class="account-content">
+                <div class="account-badges">
+                    <div class="account-badge red">✓ 4K Full Access</div>
+                    <div class="account-badge gold">Price ₹400</div>
+                </div>
+                <h2 class="account-title">Netflix 4K FullAccess Account</h2>
+                <p class="account-desc">On your own mail. Premium 4K full access account ready for quick delivery.</p>
+                <div class="account-detail-list">
+                    <div class="account-detail-item">✓ Netflix 4K full access account</div>
+                    <div class="account-detail-item">↳ On your own mail</div>
+                </div>
+                <div class="account-actions">
+                    <a class="account-buy-btn red" href="javascript:void(0)" onclick="buyDirectAccount(400, 'Netflix 4K FullAccess Account')">🛒 Buy Now</a>
+                    <span class="account-note">UPI checkout</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <!-- Catalog Framework Segment Section Layout -->
+<!-- Catalog Framework Segment Section Layout -->
     <section class="section-container" style="padding-top:10px;" id="shop">
         <h2 class="section-title" id="txtClubDeals">Club Deals</h2>
         
@@ -992,6 +1371,23 @@
             document.addEventListener("mousemove", e=>{ mx=e.clientX; my=e.clientY; d.style.left=mx+"px"; d.style.top=my+"px"; if(Math.random()<0.2){ const s=document.createElement("div"); s.className="cursor-sparkle"; s.style.left=mx+"px"; s.style.top=my+"px"; document.body.appendChild(s); setTimeout(()=>s.remove(),500); } });
             function loop(){ rx+=(mx-rx)*0.15; ry+=(my-ry)*0.15; r.style.left=rx+"px"; r.style.top=ry+"px"; requestAnimationFrame(loop); } loop();
         }
-    </script>
+    
+        function buyDirectAccount(amount, title) {
+            const payee = (typeof UPI_ID !== "undefined" && UPI_ID) ? UPI_ID : "lakshitlaxiy@fam";
+            const upiStr = "upi://pay?pa=" + encodeURIComponent(payee) + "&pn=xdclub&am=" + amount + "&cu=INR&tn=" + encodeURIComponent(title);
+            const modalPrice = document.getElementById("modalPriceTag");
+            const qr = document.getElementById("dynamicQR");
+            const upiBtn = document.getElementById("directUpiDeepLinkBtn");
+            const paymentModal = document.getElementById("paymentModal");
+            if (modalPrice) modalPrice.innerText = "₹" + amount;
+            if (qr) qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(upiStr);
+            if (upiBtn) upiBtn.href = upiStr;
+            if (paymentModal) {
+                paymentModal.classList.add("active");
+            } else {
+                window.location.href = upiStr;
+            }
+        }
+</script>
 </body>
 </html>
